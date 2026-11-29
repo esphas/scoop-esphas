@@ -26,7 +26,7 @@ scoop update <app-name>
 
 | 应用名称 | 说明 |
 | --- | --- |
-| *待添加* | - |
+| `antigravity-proxy` | [Google Antigravity 代理启动器与快捷方式管理工具](https://github.com/esphas/kokodayo/tree/main/tools/antigravity-proxy) |
 
 ## 维护命令
 

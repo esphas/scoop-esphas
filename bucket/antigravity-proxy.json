@@ -1,0 +1,44 @@
+{
+    "version": "1.0.0",
+    "description": "Lightweight proxy launcher and shortcut manager for Google Antigravity",
+    "homepage": "https://github.com/esphas/kokodayo/tree/main/tools/antigravity-proxy",
+    "license": "MIT",
+    "notes": [
+        "Run 'antigravity-proxy status' to inspect proxy config and shortcuts.",
+        "Run 'antigravity-proxy proxy set http://127.0.0.1:7890' or 'antigravity-proxy edit' to change proxy.",
+        "After Antigravity updates, run 'antigravity-proxy repair' (or click 'Antigravity Proxy Repair' in Start Menu)."
+    ],
+    "url": "https://github.com/esphas/kokodayo/releases/download/antigravity-proxy-v1.0.0/antigravity-proxy-1.0.0.zip",
+    "hash": "ba27331af9eb97b3cd572e278ce1d5dc130c8001058d2470000b78a32232958d",
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\data\\proxy.ini\")) {",
+        "    New-Item -ItemType Directory -Path \"$persist_dir\\data\" -Force | Out-Null",
+        "    Copy-Item \"$dir\\defaults\\proxy.ini\" \"$persist_dir\\data\\proxy.ini\"",
+        "}"
+    ],
+    "post_install": "& \"$dir\\antigravity-proxy.ps1\" repair --quiet --allow-missing",
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    & \"$dir\\antigravity-proxy.ps1\" restore --quiet",
+        "}"
+    ],
+    "bin": "antigravity-proxy.ps1",
+    "shortcuts": [
+        [
+            "antigravity-proxy.cmd",
+            "Antigravity Proxy Repair",
+            "repair --pause"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://github.com/esphas/kokodayo/releases?q=antigravity-proxy",
+        "regex": "releases/tag/antigravity-proxy-v([\\d.]+)\""
+    },
+    "autoupdate": {
+        "url": "https://github.com/esphas/kokodayo/releases/download/antigravity-proxy-v$version/antigravity-proxy-$version.zip",
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}
