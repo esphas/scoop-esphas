@@ -1,42 +1,48 @@
-# Scoop Bucket Template
+# scoop-esphas
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/esphas/scoop-esphas/actions/workflows/ci.yml/badge.svg)](https://github.com/esphas/scoop-esphas/actions/workflows/ci.yml) [![Excavator](https://github.com/esphas/scoop-esphas/actions/workflows/excavator.yml/badge.svg)](https://github.com/esphas/scoop-esphas/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+个人自用的 [Scoop](https://scoop.sh) Bucket，用于收纳常用小工具并在多台 Windows 设备间统一安装与同步更新。
 
-## How do I use this template?
+## 使用方式
 
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
+添加 Bucket 并安装应用：
 
 ```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+scoop bucket add esphas https://github.com/esphas/scoop-esphas
+scoop install esphas/<app-name>
 ```
 
-## How do I contribute new manifests?
+更新已安装应用：
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+```pwsh
+scoop update
+scoop update <app-name>
+```
+
+## 收录清单
+
+<!-- 在此维护已收录的应用列表 -->
+
+| 应用名称 | 说明 |
+| --- | --- |
+| *待添加* | - |
+
+## 维护命令
+
+新增或修改 `bucket/<app-name>.json` 后，可在仓库根目录执行以下命令进行校验：
+
+```pwsh
+# 格式化所有清单 JSON
+.\bin\formatjson.ps1
+
+# 检查并自动更新版本（指定单个应用或全部）
+.\bin\checkver.ps1 <app-name> -u
+
+# 校验下载链接与哈希
+.\bin\checkurls.ps1 <app-name>
+.\bin\checkhashes.ps1 <app-name>
+
+# 运行 Bucket 测试套件
+.\bin\test.ps1
+```
